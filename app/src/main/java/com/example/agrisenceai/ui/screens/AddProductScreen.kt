@@ -231,6 +231,7 @@ fun AddProductScreen(
                                 onExpandedChange = { categoryExpanded = it },
                                 items = categories,
                                 onItemSelected = {
+                                    selectedCategory = it
                                     categoryExpanded = false
                                     categoryError = null
                                 },

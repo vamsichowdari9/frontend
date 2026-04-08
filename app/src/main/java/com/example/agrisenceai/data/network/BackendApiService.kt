@@ -9,41 +9,41 @@ import retrofit2.http.POST
 interface BackendApiService {
 
     // ── Scan ────────────────────────────────────────────────────────────────
-    @POST("agrisenseai-backend-main/save_scan.php")
+    @POST("save_scan.php")
     suspend fun saveScan(@Body scanRequest: ScanRequest): Response<BackendResponse>
 
     // ── Auth ─────────────────────────────────────────────────────────────────
-    @POST("agrisenseai-backend-main/farmer_signup.php")
+    @POST("farmer_signup.php")
     suspend fun farmerSignup(@Body request: SignupRequest): Response<BackendResponse>
 
-    @POST("agrisenseai-backend-main/farmer_login.php")
+    @POST("farmer_login.php")
 
     suspend fun farmerLogin(@Body request: LoginRequest): Response<LoginResponse>
 
-    @POST("agrisenseai-backend-main/vendor_signup.php")
+    @POST("vendor_signup.php")
     suspend fun vendorSignup(@Body request: VendorSignupRequest): Response<BackendResponse>
 
-    @POST("agrisenseai-backend-main/vendor_login.php")
+    @POST("vendor_login.php")
     suspend fun vendorLogin(@Body request: LoginRequest): Response<LoginResponse>
 
-    @retrofit2.http.GET("agrisenseai-backend-main/get_nearby_shops.php")
+    @retrofit2.http.GET("get_nearby_shops.php")
     suspend fun getNearbyShops(
         @retrofit2.http.Query("state") state: String? = null,
         @retrofit2.http.Query("district") district: String? = null,
         @retrofit2.http.Query("village") village: String? = null
     ): Response<ShopListResponse>
 
-    @retrofit2.http.GET("agrisenseai-backend-main/get_vendor_products.php")
+    @retrofit2.http.GET("get_vendor_products.php")
     suspend fun getVendorProducts(
         @retrofit2.http.Query("owner_id") ownerId: Int
     ): Response<BackendProductListResponse>
-    @POST("agrisenseai-backend-main/save_product.php")
+    @POST("save_product.php")
     suspend fun saveProduct(@Body request: SaveProductRequest): Response<BackendResponse>
 
-    @POST("agrisenseai-backend-main/delete_product.php")
+    @POST("delete_product.php")
     suspend fun deleteProduct(@Body request: DeleteProductRequest): Response<BackendResponse>
 
-    @POST("agrisenseai-backend-main/delete_account.php")
+    @POST("delete_account.php")
     suspend fun deleteAccount(@Body request: DeleteAccountRequest): Response<BackendResponse>
 }
 

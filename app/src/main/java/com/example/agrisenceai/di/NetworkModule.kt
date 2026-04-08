@@ -71,7 +71,7 @@ object NetworkModule {
             .build()
             
         return Retrofit.Builder()
-            .baseUrl("http://10.243.185.219/") // User's local IPv4 Address for XAMPP
+            .baseUrl("http://180.235.121.245/2025Oct/agrisenceai/") // User's local IPv4 Address for XAMPP
             .client(client)
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()

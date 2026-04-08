@@ -98,6 +98,15 @@ dependencies {
     implementation(libs.tensorflow.lite)
     implementation(libs.tensorflow.lite.support)
 
+    // OSMDroid (OpenStreetMap - No API key needed)
+    implementation(libs.osmdroid)
+
+    // Google Play Services - Location (GPS)
+    implementation(libs.play.services.location)
+
+    // Coroutines Play Services (.await() on Task<T>)
+    implementation(libs.coroutines.play.services)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
