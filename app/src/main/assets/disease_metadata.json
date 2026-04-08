@@ -1,0 +1,344 @@
+{
+  "Apple___Apple_scab": {
+    "name": "Apple Scab",
+    "plant": "Apple",
+    "symptoms": "Olive-green to brown spots on leaves. Dark, scabby lesions on fruit. Premature leaf drop.",
+    "causes": "Fungus Venturia inaequalis. Overwinters in fallen leaves. Spreads in wet, cool spring weather.",
+    "cure": ["Remove fallen leaves", "Prune for better air circulation", "Apply fungicides in spring"],
+    "pesticides": ["Captan", "Myclobutanil", "Mancozeb"],
+    "fertilizers": ["Balanced NPK fertilizer", "Calcium supplements"]
+  },
+  "Apple___Black_rot": {
+    "name": "Black Rot",
+    "plant": "Apple",
+    "symptoms": "Brown spots with concentric rings on leaves. Rotting fruit with black, shriveled appearance.",
+    "causes": "Fungus Botryosphaeria obtusa. Enters through wounds. Favors warm, humid conditions.",
+    "cure": ["Remove mummified fruit", "Prune dead branches", "Apply fungicides"],
+    "pesticides": ["Captan", "Thiophanate-methyl"],
+    "fertilizers": ["Potassium-rich fertilizer"]
+  },
+  "Apple___Cedar_apple_rust": {
+    "name": "Cedar Apple Rust",
+    "plant": "Apple",
+    "symptoms": "Yellow-orange spots on upper leaf surface. Tube-like structures on leaf undersides.",
+    "causes": "Fungus Gymnosporangium juniperi-virginianae. Requires both apple and cedar/juniper hosts.",
+    "cure": ["Remove nearby cedar trees if possible", "Apply protective fungicides", "Plant resistant varieties"],
+    "pesticides": ["Myclobutanil", "Triadimefon"],
+    "fertilizers": ["Balanced fertilizer with micronutrients"]
+  },
+  "Apple___healthy": {
+    "name": "Healthy",
+    "plant": "Apple",
+    "symptoms": "No disease symptoms. Leaves are green and vibrant.",
+    "causes": "Plant is in good health with proper care and growing conditions.",
+    "cure": ["Continue regular care and monitoring"],
+    "pesticides": [],
+    "fertilizers": ["Regular organic compost", "Balanced NPK application"]
+  },
+  "Blueberry___healthy": {
+    "name": "Healthy",
+    "plant": "Blueberry",
+    "symptoms": "No disease symptoms. Plant shows normal growth.",
+    "causes": "Proper soil pH, adequate water, and good nutrition.",
+    "cure": ["Maintain current care routine"],
+    "pesticides": [],
+    "fertilizers": ["Acidifying fertilizer", "Sulfur if needed"]
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "name": "Powdery Mildew",
+    "plant": "Cherry",
+    "symptoms": "White powdery coating on leaves. Curled and distorted new growth. Reduced fruit quality.",
+    "causes": "Fungus Podosphaera clandestina. Favors warm days and cool nights with high humidity.",
+    "cure": ["Improve air circulation", "Avoid overhead watering", "Apply fungicides early"],
+    "pesticides": ["Sulfur", "Potassium bicarbonate", "Myclobutanil"],
+    "fertilizers": ["Avoid excess nitrogen", "Balanced fertilization"]
+  },
+  "Cherry_(including_sour)___healthy": {
+    "name": "Healthy",
+    "plant": "Cherry",
+    "symptoms": "No disease symptoms. Normal leaf color and growth.",
+    "causes": "Good growing conditions and proper care.",
+    "cure": ["Continue monitoring and regular care"],
+    "pesticides": [],
+    "fertilizers": ["Balanced NPK in early spring"]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "name": "Gray Leaf Spot",
+    "plant": "Corn",
+    "symptoms": "Rectangular gray-tan lesions. Lesions run parallel to leaf veins. Severe cases cause leaf blight.",
+    "causes": "Fungus Cercospora zeae-maydis. Overwinters in crop residue. Favors warm, humid weather.",
+    "cure": ["Rotate crops", "Till under residue", "Plant resistant hybrids"],
+    "pesticides": ["Strobilurin fungicides", "Triazole fungicides"],
+    "fertilizers": ["Balanced nitrogen application"]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "name": "Common Rust",
+    "plant": "Corn",
+    "symptoms": "Small, circular to elongated brown pustules on both leaf surfaces. Produces powdery spores.",
+    "causes": "Fungus Puccinia sorghi. Spores spread by wind. Favors cool, humid conditions.",
+    "cure": ["Plant resistant varieties", "Apply fungicides if severe", "Early planting"],
+    "pesticides": ["Azoxystrobin", "Propiconazole"],
+    "fertilizers": ["Adequate potassium levels"]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "name": "Northern Leaf Blight",
+    "plant": "Corn",
+    "symptoms": "Long, elliptical gray-green lesions. Lesions turn tan as they mature. Can cause significant yield loss.",
+    "causes": "Fungus Exserohilum turcicum. Overwinters in residue. Spreads in moderate, wet weather.",
+    "cure": ["Crop rotation", "Residue management", "Fungicide application"],
+    "pesticides": ["Pyraclostrobin", "Propiconazole"],
+    "fertilizers": ["Balanced fertility program"]
+  },
+  "Corn_(maize)___healthy": {
+    "name": "Healthy",
+    "plant": "Corn",
+    "symptoms": "No disease symptoms. Leaves are green and uniform.",
+    "causes": "Proper nutrition, water, and disease-free conditions.",
+    "cure": ["Maintain good agricultural practices"],
+    "pesticides": [],
+    "fertilizers": ["Regular nitrogen side-dressing"]
+  },
+  "Grape___Black_rot": {
+    "name": "Black Rot",
+    "plant": "Grape",
+    "symptoms": "Brown circular lesions on leaves. Fruit turns brown, shrivels into hard black mummies.",
+    "causes": "Fungus Guignardia bidwellii. Overwinters in mummified fruit. Favors warm, wet weather.",
+    "cure": ["Remove mummified fruit", "Improve canopy airflow", "Apply fungicides"],
+    "pesticides": ["Mancozeb", "Myclobutanil", "Captan"],
+    "fertilizers": ["Balanced vine nutrition"]
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "name": "Esca (Black Measles)",
+    "plant": "Grape",
+    "symptoms": "Tiger-striped pattern on leaves. Dark spots on berries. Sudden vine collapse possible.",
+    "causes": "Complex of fungi including Phaeomoniella and Phaeoacremonium. Enters through pruning wounds.",
+    "cure": ["No cure available", "Remove infected vines", "Protect pruning wounds"],
+    "pesticides": ["No effective chemical control"],
+    "fertilizers": ["Maintain vine health"]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "name": "Leaf Blight",
+    "plant": "Grape",
+    "symptoms": "Irregular brown spots on leaves. Spots may have yellow halos. Severe defoliation possible.",
+    "causes": "Fungal infection favored by wet conditions. Poor air circulation contributes.",
+    "cure": ["Improve vineyard drainage", "Prune for airflow", "Apply fungicides"],
+    "pesticides": ["Copper-based fungicides", "Mancozeb"],
+    "fertilizers": ["Avoid excess nitrogen"]
+  },
+  "Grape___healthy": {
+    "name": "Healthy",
+    "plant": "Grape",
+    "symptoms": "No disease symptoms. Leaves are green with normal development.",
+    "causes": "Good vineyard management and favorable weather.",
+    "cure": ["Continue monitoring and preventive care"],
+    "pesticides": [],
+    "fertilizers": ["Balanced fertilization program"]
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "name": "Citrus Greening (HLB)",
+    "plant": "Orange",
+    "symptoms": "Asymmetrical mottling of leaves. Lopsided, bitter fruit. Yellow shoots. Tree decline.",
+    "causes": "Bacteria Candidatus Liberibacter. Spread by Asian citrus psyllid insect.",
+    "cure": ["No cure available", "Remove infected trees", "Control psyllid vectors"],
+    "pesticides": ["Imidacloprid for psyllid control", "Neonicotinoids"],
+    "fertilizers": ["Enhanced nutrition program to prolong tree life"]
+  },
+  "Peach___Bacterial_spot": {
+    "name": "Bacterial Spot",
+    "plant": "Peach",
+    "symptoms": "Small, angular water-soaked spots on leaves. Spots turn brown and fall out. Fruit cracking.",
+    "causes": "Bacteria Xanthomonas arboricola. Spread by rain splash. Favors warm, wet weather.",
+    "cure": ["Plant resistant varieties", "Avoid overhead irrigation", "Apply copper sprays"],
+    "pesticides": ["Copper hydroxide", "Copper sulfate"],
+    "fertilizers": ["Balanced nutrition", "Avoid excess nitrogen"]
+  },
+  "Peach___healthy": {
+    "name": "Healthy",
+    "plant": "Peach",
+    "symptoms": "No disease symptoms. Normal leaf and fruit development.",
+    "causes": "Good orchard management and disease prevention.",
+    "cure": ["Continue regular monitoring"],
+    "pesticides": [],
+    "fertilizers": ["Annual balanced fertilization"]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "name": "Bacterial Spot",
+    "plant": "Bell Pepper",
+    "symptoms": "Small, raised blisters on leaves. Spots become brown and papery. Fruit has raised scabs.",
+    "causes": "Bacteria Xanthomonas campestris. Spread by contaminated seed and rain splash.",
+    "cure": ["Use disease-free seed", "Rotate crops", "Apply copper bactericides"],
+    "pesticides": ["Copper hydroxide", "Streptomycin"],
+    "fertilizers": ["Balanced fertilization"]
+  },
+  "Pepper,_bell___healthy": {
+    "name": "Healthy",
+    "plant": "Bell Pepper",
+    "symptoms": "No disease symptoms. Plant shows vigorous growth.",
+    "causes": "Good growing conditions and proper care.",
+    "cure": ["Maintain current practices"],
+    "pesticides": [],
+    "fertilizers": ["Regular balanced feeding"]
+  },
+  "Potato___Early_blight": {
+    "name": "Early Blight",
+    "plant": "Potato",
+    "symptoms": "Dark brown spots with concentric rings (target pattern). Lower leaves affected first. Premature defoliation.",
+    "causes": "Fungus Alternaria solani. Overwinters in plant debris. Favors warm, humid weather.",
+    "cure": ["Rotate crops", "Remove plant debris", "Apply fungicides preventatively"],
+    "pesticides": ["Chlorothalonil", "Mancozeb", "Azoxystrobin"],
+    "fertilizers": ["Adequate potassium and calcium"]
+  },
+  "Potato___Late_blight": {
+    "name": "Late Blight",
+    "plant": "Potato",
+    "symptoms": "Water-soaked spots that turn brown. White fuzzy growth on leaf undersides. Rapid plant death.",
+    "causes": "Oomycete Phytophthora infestans. Spreads rapidly in cool, wet weather.",
+    "cure": ["Destroy infected plants", "Apply fungicides immediately", "Improve drainage"],
+    "pesticides": ["Metalaxyl", "Chlorothalonil", "Mancozeb"],
+    "fertilizers": ["Balanced nutrition"]
+  },
+  "Potato___healthy": {
+    "name": "Healthy",
+    "plant": "Potato",
+    "symptoms": "No disease symptoms. Leaves are green and turgid.",
+    "causes": "Proper growing conditions and disease management.",
+    "cure": ["Continue monitoring and preventive practices"],
+    "pesticides": [],
+    "fertilizers": ["Split nitrogen applications"]
+  },
+  "Raspberry___healthy": {
+    "name": "Healthy",
+    "plant": "Raspberry",
+    "symptoms": "No disease symptoms. Normal cane and leaf development.",
+    "causes": "Good site selection and proper care.",
+    "cure": ["Maintain pruning and sanitation practices"],
+    "pesticides": [],
+    "fertilizers": ["Annual balanced fertilization"]
+  },
+  "Soybean___healthy": {
+    "name": "Healthy",
+    "plant": "Soybean",
+    "symptoms": "No disease symptoms. Plants show uniform growth.",
+    "causes": "Proper crop management and favorable conditions.",
+    "cure": ["Continue monitoring"],
+    "pesticides": [],
+    "fertilizers": ["Phosphorus and potassium as needed"]
+  },
+  "Squash___Powdery_mildew": {
+    "name": "Powdery Mildew",
+    "plant": "Squash",
+    "symptoms": "White powdery patches on leaves. Leaves yellow and die. Reduced fruit production.",
+    "causes": "Fungi Podosphaera xanthii or Erysiphe cichoracearum. Favors dry conditions with high humidity.",
+    "cure": ["Improve air circulation", "Apply fungicides", "Remove infected leaves"],
+    "pesticides": ["Sulfur", "Potassium bicarbonate", "Neem oil"],
+    "fertilizers": ["Balanced nutrition", "Avoid excess nitrogen"]
+  },
+  "Strawberry___Leaf_scorch": {
+    "name": "Leaf Scorch",
+    "plant": "Strawberry",
+    "symptoms": "Irregular purple spots on leaves. Spots merge and cause scorched appearance. Reduced vigor.",
+    "causes": "Fungus Diplocarpon earlianum. Spreads by rain splash. Overwinters in old leaves.",
+    "cure": ["Remove old leaves after harvest", "Improve air circulation", "Apply fungicides"],
+    "pesticides": ["Captan", "Thiram", "Iprodione"],
+    "fertilizers": ["Balanced berry fertilizer"]
+  },
+  "Strawberry___healthy": {
+    "name": "Healthy",
+    "plant": "Strawberry",
+    "symptoms": "No disease symptoms. Leaves are green and plants are productive.",
+    "causes": "Good cultural practices and site conditions.",
+    "cure": ["Continue regular care"],
+    "pesticides": [],
+    "fertilizers": ["Balanced fertilization in spring"]
+  },
+  "Tomato___Bacterial_spot": {
+    "name": "Bacterial Spot",
+    "plant": "Tomato",
+    "symptoms": "Small, dark, water-soaked spots on leaves. Spots may have yellow halos. Fruit has raised scabs.",
+    "causes": "Bacteria Xanthomonas species. Spread by contaminated seed and rain splash.",
+    "cure": ["Use disease-free transplants", "Rotate crops", "Apply copper bactericides"],
+    "pesticides": ["Copper hydroxide", "Streptomycin"],
+    "fertilizers": ["Balanced tomato fertilizer"]
+  },
+  "Tomato___Early_blight": {
+    "name": "Early Blight",
+    "plant": "Tomato",
+    "symptoms": "Dark brown spots with concentric rings on lower leaves. Leaves yellow and drop. Stem cankers possible.",
+    "causes": "Fungus Alternaria solani. Overwinters in plant debris. Favors warm, humid conditions.",
+    "cure": ["Remove lower leaves", "Stake plants", "Apply fungicides"],
+    "pesticides": ["Chlorothalonil", "Mancozeb", "Copper fungicides"],
+    "fertilizers": ["Calcium supplements", "Balanced NPK"]
+  },
+  "Tomato___Late_blight": {
+    "name": "Late Blight",
+    "plant": "Tomato",
+    "symptoms": "Large, irregular brown spots. White fuzzy growth on undersides. Fruit develops greasy brown spots.",
+    "causes": "Oomycete Phytophthora infestans. Spreads rapidly in cool, wet weather.",
+    "cure": ["Remove infected plants immediately", "Apply fungicides", "Improve air circulation"],
+    "pesticides": ["Metalaxyl", "Chlorothalonil", "Mancozeb"],
+    "fertilizers": ["Balanced nutrition"]
+  },
+  "Tomato___Leaf_Mold": {
+    "name": "Leaf Mold",
+    "plant": "Tomato",
+    "symptoms": "Yellow spots on upper leaf surface. Olive-green to brown velvety growth on undersides.",
+    "causes": "Fungus Passalora fulva. Favors high humidity in greenhouses.",
+    "cure": ["Improve ventilation", "Reduce humidity", "Apply fungicides"],
+    "pesticides": ["Chlorothalonil", "Copper fungicides"],
+    "fertilizers": ["Balanced fertilization"]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "name": "Septoria Leaf Spot",
+    "plant": "Tomato",
+    "symptoms": "Small circular spots with dark borders and gray centers. Numerous tiny black dots in spots.",
+    "causes": "Fungus Septoria lycopersici. Overwinters in plant debris. Spreads by water splash.",
+    "cure": ["Remove infected leaves", "Mulch around plants", "Apply fungicides"],
+    "pesticides": ["Chlorothalonil", "Mancozeb", "Copper fungicides"],
+    "fertilizers": ["Balanced tomato fertilizer"]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "name": "Spider Mite Infestation",
+    "plant": "Tomato",
+    "symptoms": "Tiny yellow stippling on leaves. Fine webbing on undersides. Leaves turn bronze and dry.",
+    "causes": "Two-spotted spider mites (Tetranychus urticae). Favors hot, dry conditions.",
+    "cure": ["Spray with water to dislodge mites", "Apply miticides", "Introduce predatory mites"],
+    "pesticides": ["Abamectin", "Bifenthrin", "Neem oil"],
+    "fertilizers": ["Reduce nitrogen to slow mite reproduction"]
+  },
+  "Tomato___Target_Spot": {
+    "name": "Target Spot",
+    "plant": "Tomato",
+    "symptoms": "Small brown spots with concentric rings. Spots may merge and cause leaf blight.",
+    "causes": "Fungus Corynespora cassiicola. Favors warm, humid conditions.",
+    "cure": ["Improve air circulation", "Remove lower leaves", "Apply fungicides"],
+    "pesticides": ["Azoxystrobin", "Chlorothalonil"],
+    "fertilizers": ["Balanced nutrition"]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "name": "Yellow Leaf Curl Virus",
+    "plant": "Tomato",
+    "symptoms": "Severe leaf curling upward. Yellow leaf margins. Stunted growth. Reduced fruit set.",
+    "causes": "Tomato Yellow Leaf Curl Virus (TYLCV). Transmitted by whiteflies.",
+    "cure": ["No cure for infected plants", "Control whiteflies", "Remove infected plants"],
+    "pesticides": ["Imidacloprid for whitefly control", "Insecticidal soap"],
+    "fertilizers": ["Maintain plant health"]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "name": "Tomato Mosaic Virus",
+    "plant": "Tomato",
+    "symptoms": "Mottled light and dark green mosaic pattern. Leaf distortion. Reduced fruit quality.",
+    "causes": "Tomato Mosaic Virus (ToMV). Spread by contaminated tools and hands.",
+    "cure": ["No cure available", "Remove infected plants", "Disinfect tools"],
+    "pesticides": ["No chemical control"],
+    "fertilizers": ["Maintain good nutrition"]
+  },
+  "Tomato___healthy": {
+    "name": "Healthy",
+    "plant": "Tomato",
+    "symptoms": "No disease symptoms. Leaves are green and plants are productive.",
+    "causes": "Good growing conditions and proper cultural practices.",
+    "cure": ["Continue regular monitoring and care"],
+    "pesticides": [],
+    "fertilizers": ["Regular balanced tomato fertilizer"]
+  }
+}

@@ -1,0 +1,19 @@
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+
+# AgriSenceAI Specific Ignores
+ML-model/agri/MasterDataset/
+ML-model/trained_models/
+
+# Common Build Artifacts
+node_modules/
+dist/
+.next/
+.cache/
+venv/
+.venv/
+*.pyc
+__pycache__/
