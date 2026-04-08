@@ -39,7 +39,10 @@ interface AuthRepository {
     suspend fun sendResetLink(phoneNumber: String): Result<String>
 
     suspend fun changePassword(phoneNumber: String, currentPassword: String, newPassword: String): Result<String>
+
+    suspend fun deleteAccount(userId: String, role: String): Result<String>
 }
+
 
 interface ShopRepository {
     fun getShops(query: String, village: String?): Flow<List<com.example.agrisenceai.data.model.Shop>>

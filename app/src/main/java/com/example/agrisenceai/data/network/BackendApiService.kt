@@ -42,7 +42,11 @@ interface BackendApiService {
 
     @POST("agrisenseai-backend-main/delete_product.php")
     suspend fun deleteProduct(@Body request: DeleteProductRequest): Response<BackendResponse>
+
+    @POST("agrisenseai-backend-main/delete_account.php")
+    suspend fun deleteAccount(@Body request: DeleteAccountRequest): Response<BackendResponse>
 }
+
 
 
 @JsonClass(generateAdapter = true)
@@ -128,6 +132,13 @@ data class DeleteProductRequest(
     @Json(name = "owner_id") val ownerId: Int,
     @Json(name = "name") val name: String
 )
+
+@JsonClass(generateAdapter = true)
+data class DeleteAccountRequest(
+    @Json(name = "user_id") val userId: String,
+    @Json(name = "role") val role: String
+)
+
 
 @JsonClass(generateAdapter = true)
 data class BackendResponse(

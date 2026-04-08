@@ -8,7 +8,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -35,6 +35,9 @@ import androidx.compose.runtime.collectAsState
 import coil.compose.rememberAsyncImagePainter
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.launch
+import com.example.agrisenceai.ui.components.LogoutConfirmationDialog
+import com.example.agrisenceai.ui.components.DeleteConfirmationDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,6 +48,11 @@ fun ProfileScreen(
     val profilePictureUri by viewModel.profilePictureUri.collectAsState()
     val userProfile by viewModel.userProfile.collectAsState()
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+
 
     if (showLogoutDialog) {
         LogoutConfirmationDialog(
@@ -57,6 +65,26 @@ fun ProfileScreen(
             }
         )
     }
+
+    if (showDeleteDialog) {
+        DeleteConfirmationDialog(
+            onDismiss = { showDeleteDialog = false },
+            onConfirm = {
+                scope.launch {
+                    val result = viewModel.deleteAccount()
+                    if (result.isSuccess) {
+                        showDeleteDialog = false
+                        navController.navigate(Screen.Welcome.route) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    } else {
+                        android.widget.Toast.makeText(context, result.exceptionOrNull()?.message ?: "Error", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -71,7 +99,7 @@ fun ProfileScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
                             tint = Color(0xFF0E1F2C)
                         )
@@ -212,7 +240,7 @@ fun ProfileScreen(
                         label = "Edit Profile",
                         onClick = { navController.navigate(Screen.EditProfile.route) }
                     )
-                    Divider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFFF1F4F8))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFFF1F4F8))
                     ActionRow(
                         icon = AgriIcons.Lock,
                         label = "change password", // Lowercase as requested
@@ -249,86 +277,27 @@ fun ProfileScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(40.dp))
-        }
-    }
-}
+            Spacer(modifier = Modifier.height(16.dp))
 
-@Composable
-fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = Color.White,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            // Delete Account Button (Outlined for lower visual weight than logout, or just styled)
+            OutlinedButton(
+                onClick = { showDeleteDialog = true },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, Color(0xFFEF5350)),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFEF5350))
             ) {
-                // Warning Icon in Circle
-                Surface(
-                    shape = CircleShape,
-                    color = Color(0xFFFFEBEE), // Very light red
-                    modifier = Modifier.size(64.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = AgriIcons.Warning, // We just added this
-                            contentDescription = null,
-                            tint = Color(0xFFEF5350),
-                            modifier = Modifier.size(32.dp)
-                        )
-                    }
-                }
-                
-                Spacer(modifier = Modifier.height(24.dp))
-                
                 Text(
-                    text = "Logout?",
-                    fontSize = 20.sp,
+                    text = "Delete Account",
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0E1F2C)
+                    fontSize = 16.sp
                 )
-                
-                Spacer(modifier = Modifier.height(12.dp))
-                
-                Text(
-                    text = "Are you sure you want to logout? You will need to login again to access your data.",
-                    fontSize = 14.sp,
-                    color = Color(0xFF90A4AE),
-                    textAlign = TextAlign.Center,
-                    lineHeight = 20.sp
-                )
-                
-                Spacer(modifier = Modifier.height(32.dp))
-                
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    // Cancel Button
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.weight(1f).height(48.dp),
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color(0xFF008955)),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF008955))
-                    ) {
-                        Text("Cancel", fontWeight = FontWeight.Bold)
-                    }
-                    
-                    // Logout Button
-                    Button(
-                        onClick = onConfirm,
-                        modifier = Modifier.weight(1f).height(48.dp),
-                        shape = RoundedCornerShape(10.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF5350))
-                    ) {
-                        Text("Yes, Logout", fontWeight = FontWeight.Bold)
-                    }
-                }
             }
+
+            Spacer(modifier = Modifier.height(40.dp))
+
         }
     }
 }
@@ -393,3 +362,6 @@ fun ActionRow(icon: ImageVector?, label: String, onClick: () -> Unit) {
         )
     }
 }
+
+
+

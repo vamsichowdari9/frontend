@@ -137,4 +137,21 @@ class RealAuthRepository @Inject constructor(
     ): Result<String> {
         return Result.failure(Exception("Feature not yet implemented on server"))
     }
+
+    override suspend fun deleteAccount(userId: String, role: String): Result<String> {
+        return try {
+            val request = com.example.agrisenceai.data.network.DeleteAccountRequest(userId, role)
+            val response = backendApiService.deleteAccount(request)
+            
+            if (response.isSuccessful && response.body()?.status == "success") {
+                userDao.clearUser()
+                Result.success("Account deleted successfully")
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "Failed to delete account"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
+

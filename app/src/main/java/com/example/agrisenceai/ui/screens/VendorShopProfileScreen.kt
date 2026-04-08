@@ -26,12 +26,19 @@ import androidx.navigation.NavController
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.BorderStroke
 import androidx.activity.compose.rememberLauncherForActivityResult
+
 import androidx.activity.result.contract.ActivityResultContracts
 import coil.compose.AsyncImage
 import com.example.agrisenceai.ui.viewmodels.ShopProfileViewModel
 import com.example.agrisenceai.ui.navigation.Screen
 import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.launch
+import com.example.agrisenceai.ui.components.LogoutConfirmationDialog
+import com.example.agrisenceai.ui.components.DeleteConfirmationDialog
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +47,12 @@ fun VendorShopProfileScreen(
     viewModel: ShopProfileViewModel = hiltViewModel()
 ) {
     val shopProfile by viewModel.shopProfile.collectAsState()
+    var showLogoutDialog by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var showDeleteDialog by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+
 
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -48,6 +61,39 @@ fun VendorShopProfileScreen(
             viewModel.updateShopImage(it.toString())
         }
     }
+
+    if (showLogoutDialog) {
+        LogoutConfirmationDialog(
+            onDismiss = { showLogoutDialog = false },
+            onConfirm = {
+                viewModel.logout()
+                showLogoutDialog = false
+                navController.navigate(Screen.Welcome.route) {
+                    popUpTo(0) { inclusive = true }
+                }
+            }
+        )
+    }
+
+    if (showDeleteDialog) {
+        DeleteConfirmationDialog(
+            onDismiss = { showDeleteDialog = false },
+            onConfirm = {
+                scope.launch {
+                    val result = viewModel.deleteAccount()
+                    if (result.isSuccess) {
+                        showDeleteDialog = false
+                        navController.navigate(Screen.Welcome.route) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    } else {
+                        android.widget.Toast.makeText(context, result.exceptionOrNull()?.message ?: "Error", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        )
+    }
+
 
     Scaffold(
         topBar = {
@@ -276,9 +322,61 @@ fun VendorShopProfileScreen(
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Logout Button
+            Button(
+                onClick = { showLogoutDialog = true },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF5350)) // Red
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = AgriIcons.Logout,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = "Logout",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Delete Account Button
+            OutlinedButton(
+                onClick = { showDeleteDialog = true },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, Color(0xFFEF5350)),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFEF5350))
+            ) {
+                Text(
+                    text = "Delete Account",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
+            }
+
+            Spacer(modifier = Modifier.height(40.dp))
         }
     }
 }
+
+
+
 
 @Composable
 fun ProfileInfoRow(

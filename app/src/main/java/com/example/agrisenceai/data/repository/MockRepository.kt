@@ -445,4 +445,10 @@ class MockAuthRepository @Inject constructor(
              Result.failure(Exception("User not found"))
         }
     }
+
+    override suspend fun deleteAccount(userId: String, role: String): Result<String> {
+        delay(1000)
+        userDao.clearUser()
+        return Result.success("Account deleted successfully")
+    }
 }

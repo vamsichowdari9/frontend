@@ -10,10 +10,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.example.agrisenceai.data.repository.AuthRepository
+
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    private val repository: UserProfileRepository
+    private val repository: UserProfileRepository,
+    private val authRepository: AuthRepository
 ) : ViewModel() {
+
 
     val profilePictureUri: StateFlow<String?> = repository.getProfilePicture()
         .stateIn(
@@ -41,4 +45,10 @@ class ProfileViewModel @Inject constructor(
             repository.updateUserProfile(profile)
         }
     }
+
+    suspend fun deleteAccount(): Result<String> {
+        val user = userProfile.value
+        return authRepository.deleteAccount(user.userId ?: "", user.role)
+    }
 }
+

@@ -16,11 +16,15 @@ import javax.inject.Inject
 import com.example.agrisenceai.data.network.BackendApiService
 import kotlinx.coroutines.flow.collectLatest
 
+import com.example.agrisenceai.data.repository.AuthRepository
+
 @HiltViewModel
 class ShopProfileViewModel @Inject constructor(
     private val userDao: UserDao,
-    private val apiService: BackendApiService
+    private val apiService: BackendApiService,
+    private val authRepository: AuthRepository
 ) : ViewModel() {
+
 
     private val _shopProfile = MutableStateFlow(
         Shop(
@@ -122,4 +126,20 @@ class ShopProfileViewModel @Inject constructor(
         val updatedShop = _shopProfile.value.copy(isActive = isActive)
         updateAndSaveShopProfile(updatedShop)
     }
+
+    fun logout() {
+        viewModelScope.launch {
+            userDao.clearUser()
+        }
+    }
+
+    suspend fun deleteAccount(): Result<String> {
+        val currentProfile = userDao.getUserProfile().first()
+        return if (currentProfile != null) {
+            authRepository.deleteAccount(currentProfile.userId ?: "", currentProfile.role)
+        } else {
+            Result.failure(Exception("User profile not found"))
+        }
+    }
 }
+
